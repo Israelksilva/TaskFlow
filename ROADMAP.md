@@ -216,7 +216,7 @@ migração), 17 shared, 16 web (componentes, XSS do Markdown, força da senha). 
 ### R30 Infraestrutura — EM TESTES
 `.env.example` completo, `render.yaml` atualizado, Dockerfile + docker-compose (não construído localmente: Docker
 indisponível nesta máquina; o CI constrói a imagem), CI com lint, typecheck, testes, build, smoke test do bundle
-e build Docker. PENDENTE: deploy (aguarda autorização), Sentry, ambiente de homologação.
+e build Docker. Seed de demonstração (`npm run db:seed`) corrigido para o modelo com workspaces. PENDENTE: deploy (aguarda autorização), Sentry, ambiente de homologação.
 
 ## Integrações desta versão — situação
 | Integração | Código | Teste real |
