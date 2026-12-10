@@ -10,6 +10,7 @@ import { useAuth } from "@/features/auth/use-auth";
 import { notificationsApi } from "@/features/notifications/api";
 import { ProjectFormDialog } from "@/features/projects/components/ProjectFormDialog";
 import { useRealtime } from "@/features/realtime/use-realtime";
+import { DueSoonBanner } from "@/features/tasks/components/DueSoonBanner";
 import { QuickCreateDialog } from "@/features/tasks/components/QuickCreateDialog";
 import { TaskDetailSheet } from "@/features/tasks/components/TaskDetailSheet";
 import { CreateWorkspaceDialog } from "@/features/workspaces/components/CreateWorkspaceDialog";
@@ -149,6 +150,7 @@ export function AppShell() {
               </div>
             )}
             <AnnouncementBanner />
+            <DueSoonBanner key={workspace.id} workspace={workspace} />
             <main id="conteudo" tabIndex={-1} className="scrollbar-thin flex-1 overflow-y-auto focus:outline-none print:overflow-visible">
               <Outlet />
             </main>

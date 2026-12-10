@@ -4,6 +4,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+### Adicionado
+- Aviso no topo do app quando há tarefas suas vencendo hoje ou nos próximos 2 dias (pode ser dispensado até o
+  dia seguinte).
+- Prazos que vencem nos próximos 2 dias ficam destacados nos cartões e listas (antes, só os de hoje).
+
 ### Corrigido
 - Checkout Mercado Pago: novo checkout só abre depois de confirmar que o anterior foi cancelado no provedor
   (antes, uma falha era ignorada e podia haver duas assinaturas cobrando); se o anterior já foi pago, ele prevalece.

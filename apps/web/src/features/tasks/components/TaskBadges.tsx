@@ -1,7 +1,7 @@
 import { CalendarDays } from "lucide-react";
 import {
   PRIORITY_LABELS,
-  isTaskDueToday,
+  isTaskDueSoon,
   isTaskOverdue,
   type Task,
   type TaskPriority,
@@ -29,13 +29,13 @@ export function PriorityBadge({ priority }: { priority: TaskPriority }) {
 export function DueDateBadge({ task }: { task: Pick<Task, "dueDate" | "status"> }) {
   if (!task.dueDate) return null;
   const overdue = isTaskOverdue(task);
-  const today = isTaskDueToday(task);
+  const soon = isTaskDueSoon(task);
 
   return (
     <span
       className={cn(
         "inline-flex items-center gap-1 text-xs",
-        overdue ? "font-medium text-destructive" : today ? "font-medium text-warning" : "text-muted-foreground",
+        overdue ? "font-medium text-destructive" : soon ? "font-medium text-warning" : "text-muted-foreground",
       )}
     >
       <CalendarDays className="h-3.5 w-3.5" aria-hidden />

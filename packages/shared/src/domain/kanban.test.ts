@@ -5,6 +5,7 @@ import {
   filterTasks,
   groupByStatus,
   hasActiveFilters,
+  isTaskDueSoon,
   isTaskOverdue,
   moveTask,
   removeTask,
@@ -118,5 +119,22 @@ describe("computeBoardStats", () => {
 
   it("retorna 0% para quadro vazio", () => {
     expect(computeBoardStats([]).completionRate).toBe(0);
+  });
+});
+
+describe("isTaskDueSoon", () => {
+  const today = "2026-05-31";
+  const soon = (dueDate: string | null, status: TaskLike["status"] = "todo") => isTaskDueSoon({ dueDate, status }, today);
+
+  it("vale de hoje até 2 dias à frente, inclusive na virada do mês", () => {
+    expect(soon("2026-05-31")).toBe(true);
+    expect(soon("2026-06-02")).toBe(true);
+    expect(soon("2026-06-03")).toBe(false);
+  });
+
+  it("ignora atrasadas, concluídas e sem prazo", () => {
+    expect(soon("2026-05-30")).toBe(false);
+    expect(soon("2026-05-31", "done")).toBe(false);
+    expect(soon(null)).toBe(false);
   });
 });

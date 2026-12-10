@@ -6,7 +6,7 @@ import {
   type TaskStatus,
 } from "../constants";
 import type { BoardStats } from "../types";
-import { toISODate } from "./dates";
+import { addDays, toISODate } from "./dates";
 
 /** Forma mínima necessária para as regras de ordenação do quadro. */
 export interface Orderable {
@@ -103,6 +103,22 @@ export function isTaskDueToday(
   today: string = toISODate(),
 ): boolean {
   return task.status !== "done" && task.dueDate === today;
+}
+
+/** Dias à frente considerados "perto do vencimento". */
+export const DUE_SOON_DAYS = 2;
+
+/** Aberta e com prazo entre hoje e os próximos DUE_SOON_DAYS dias (atrasadas não entram). */
+export function isTaskDueSoon(
+  task: Pick<TaskLike, "dueDate" | "status">,
+  today: string = toISODate(),
+): boolean {
+  return (
+    task.status !== "done" &&
+    task.dueDate !== null &&
+    task.dueDate >= today &&
+    task.dueDate <= addDays(today, DUE_SOON_DAYS)
+  );
 }
 
 export interface TaskFilters {
