@@ -87,6 +87,8 @@ link para a tarefa), tempo real (WebSocket), toasts, som opcional. Eventos: atri
 prioridade, prazo, comentário, menção, conclusão, reabertura, atraso (varredura horária), prazo próximo
 (lembretes), convite, membro entrou, permissão alterada, projeto concluído, dependência desbloqueada.
 Lembretes configuráveis (7d, 3d, 1d, 1h, no vencimento, 1 dia após) em fila durável no PostgreSQL.
+Aviso no topo do app para tarefas próprias que vencem hoje ou nos próximos 2 dias e destaque do prazo nos
+cartões (não depende de e-mail, push nem da fila).
 Preferências: canais, sons, categorias, horário silencioso, não perturbe, frequência (imediato/diário/semanal),
 fuso (perfil). Backend: persistência, fila com `FOR UPDATE SKIP LOCKED`, retry exponencial, idempotência
 (`dedupe_key`), logs de entrega, controle de frequência de push, limpeza de inscrições expiradas.

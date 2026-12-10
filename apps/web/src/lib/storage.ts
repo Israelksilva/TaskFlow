@@ -33,6 +33,7 @@ export const lastBoardStorage = createStorageItem("andamo:last-board");
 export const workspaceStorage = createStorageItem("andamo:workspace");
 export const sidebarStorage = createStorageItem("andamo:sidebar");
 export const searchHistoryStorage = createStorageItem("andamo:search-history");
+export const dueSoonDismissedStorage = createStorageItem("andamo:aviso-prazos");
 
 /** Preferências de interface que podem sobreviver ao logout (não são dados pessoais). */
 const KEEP_ON_LOGOUT = new Set(["theme", "andamo:sidebar"]);
